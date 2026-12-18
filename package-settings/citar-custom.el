@@ -65,8 +65,12 @@
 	 citar-indicator-cited-icons
 	 )))
 
-(with-eval-after-load 'AUCTeX
-  (keymap-set LaTeX-mode-map "C-c b" #'citar-insert-citation))
+
+(use-package auctex
+  :config
+  (with-eval-after-load 'latex
+    (define-key LaTeX-mode-map (kbd "C-c b") #'citar-insert-citation)))
+
 
 (use-package citar-embark
   :after (citar embark)

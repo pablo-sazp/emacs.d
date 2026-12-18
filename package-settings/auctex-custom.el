@@ -10,7 +10,8 @@
 		   (visual-line-mode)
 		   (display-line-numbers-mode 1)
 		   (setq-local display-line-numbers 'absolute)
-		   (setq-local line-spacing 0.05))))
+		   (setq-local line-spacing 0.1)
+		   (smartparens-mode -1))))
   :config
   (setq TeX-auto-save t)
   (setq TeX-parse-self t)

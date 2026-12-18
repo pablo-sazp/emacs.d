@@ -56,4 +56,6 @@
 		 (reusable-frames . nil)))
   )
 
+;;(setq ess-startup-directory ’’default-directory)
+
 (provide 'ess-settings)

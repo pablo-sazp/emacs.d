@@ -76,6 +76,12 @@
   :custom
   (consult-buffer-list-function 'consult--frame-buffer-list)) ; Buffers only from the current tab
 
+(use-package consult-dir
+  :bind (("C-x C-d" . consult-dir)
+         :map minibuffer-local-completion-map
+         ("C-x C-d" . consult-dir)
+         ("C-x C-j" . consult-dir-jump-file)))
+
 (use-package embark
   :bind
   (("C-." . embark-act)
@@ -473,6 +479,11 @@
   (popper-echo-mode +1)
   :config
   (setq popper-group-function #'popper-group-by-projectile)
+  ;; (setq popper-group-function		; Group by tabs
+  ;; 	(lambda ()
+  ;;         (let ((tabs (funcall tab-bar-tabs-function)))
+  ;;           (alist-get 'name (nth (tab-bar--current-tab-index tabs)
+  ;;                                 tabs)))))
   (setq popper-display-control nil))
 
 ;; Load programing packages + custom settings
@@ -484,6 +495,7 @@
 (require 'orgmode-custom)
 (require 'orgroam-custom)
 (require 'citar-custom)
+(require 'other-keymaps)
 
 (add-to-list 'display-buffer-alist
 	     `("^\\*R\\(?::.*\\)?\\*$"

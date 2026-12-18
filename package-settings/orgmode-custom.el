@@ -187,12 +187,12 @@
 ;; Code block settings
 
 (with-eval-after-load 'org
-  (dolist (el '(("r" . "src R :session :results output :exports both")
-		("rj" . "src jupyter-R :kernel r_kernel :session rsession :exports both")
-		("rf" . "src R :session :results graphics file :dir .images/ :file 0.png :exports both")
-		("p" . "src jupyter-python :exports both")
-		("pf" . "src python :results graphics file :dir .images/ :file 0.png :exports both")
-		("b" . "src bash :results output :eval query :exports both")))
+  (dolist (el '(("r" . "src R :session :results output :exports code")
+		("rj" . "src jupyter-R :kernel r_kernel :session rsession :exports code")
+		("rf" . "src R :session :results graphics file :dir .images/ :file 0.png :exports code")
+		("p" . "src jupyter-python :exports code")
+		("pf" . "src python :results graphics file :dir .images/ :file 0.png :exports code")
+		("b" . "src bash :results output :eval query :exports code")))
     (add-to-list 'org-structure-template-alist el)))
 
 (setq org-babel-default-header-args:R	; This code evaluate for every R src block

@@ -19,6 +19,7 @@
 	ignore-preserving-kill-region
 	indent-for-tab-command
 	insert-char
+	kill-region
 	org-beginning-of-line
 	org-end-of-line
 	org-self-insert-command
@@ -40,6 +41,7 @@
 	cua-copy-handler
 	cua-cut-region
 	elisp-eval-region-or-buffer
+	ess-eval-buffer
 	ess-eval-region-or-function-or-paragraph-and-step
 	find-file
 	handle-switch-frame
@@ -50,6 +52,7 @@
 	occur
 	org-ctrl-c-ctrl-c
 	org-edit-src-save
+	org-return
 	popper-toggle
 	python-shell-send-buffer
 	reposition-window
