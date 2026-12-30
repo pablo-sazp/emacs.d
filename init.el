@@ -73,6 +73,7 @@
   ("M-g i" . consult-imenu)
   ("C-x b" . consult-buffer)
   ("C-M-v" . consult-yank-from-kill-ring)
+  ("M-s g" . consult-grep)
   :custom
   (consult-buffer-list-function 'consult--frame-buffer-list)) ; Buffers only from the current tab
 
@@ -474,7 +475,8 @@
 	  ess-r-help-mode
 	  "\\*TeX Help\\*"
 	  "\\*lsp-help\\*"
-	  "\\*eshell\\*"))
+	  "\\*eshell\\*"
+	  pdf-view-mode))
   (popper-mode +1)
   (popper-echo-mode +1)
   :config

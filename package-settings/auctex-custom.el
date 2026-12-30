@@ -3,16 +3,22 @@
 ;;AucTEX
 (use-package auctex
   :hook
-  ((LaTeX-mode . turn-on-reftex) ;Activate reftex
-   (LaTeX-mode . (lambda ()
-		   (setq-local sentence-end-double-space nil)	;Jump to points with M-e
-		   (variable-pitch-mode)
-		   (visual-line-mode)
-		   (display-line-numbers-mode 1)
-		   (setq-local display-line-numbers 'absolute)
-		   (setq-local line-spacing 0.1)
-		   (smartparens-mode -1))))
+  (LaTeX-mode . (lambda ()
+                  ;; Minor modes
+                  (turn-on-reftex)
+                  (variable-pitch-mode)
+                  (visual-line-mode)
+                  (display-line-numbers-mode 1)
+                  (smartparens-mode -1) ; Does not play nice with math input
+		  (prettify-symbols-mode)
+                  ;; Local display settings
+                  (setq-local sentence-end-double-space nil) ; Jump to points with M-e
+                  (setq-local display-line-numbers 'absolute)
+                  (setq-local line-spacing 0.1)
+                  ;; Other
+                  (pdf-tools-install t t t nil)))
   :config
+  (add-hook 'TeX-after-compilation-finished-functions #'TeX-revert-document-buffer) ; Revert pdf buffer after compilation
   (setq TeX-auto-save t)
   (setq TeX-parse-self t)
   (setq TeX-electric-math '("$" . "$"))
@@ -21,21 +27,23 @@
   ;; 	'((?\C-m . "\\parencite{%l}")
   ;;         (?t    . "\\textcite{%l}")))
   (setq TeX-save-query nil)		;Do not ask for saving - always save
+  (setq-default TeX-master nil)
+  (setq LaTeX-command-style '(("" "%(PDF)%(latex) -synctex=1 -shell-escape %S%(PDFout)")))
+  ;; (setq-default TeX-engine 'pdftex)
+  :custom
+  (prettify-symbols-unprettify-at-point 'right-edge)
+  (font-latex-fontify-script 'invisible)
   )
-  
-(setq-default TeX-master nil)
-(setq LaTeX-command-style '(("" "%(PDF)%(latex) -synctex=1 -shell-escape %S%(PDFout)")))
-;; (setq-default TeX-engine 'pdftex)
 
-
-;; Other related packages
-;; (use-package latex-preview-pane
-;;   :after auctex
-;;   :config (latex-preview-pane-enable)
-;;   ;; :bind (:map LaTeX-mode-map
-;;   ;; 	      ("M-p" . latex-preview-pane-mode))
-;;   )
-
+;; Better PDF reader
+(use-package pdf-tools
+  :config
+  (pdf-tools-install t)
+  :hook
+  (pdf-view-mode . pdf-view-roll-minor-mode)
+  :bind
+  (:map pdf-view-mode-map
+	("C-s" . isearch-forward)))
 
 ;; Custom functions
 (defun my/text-parreference-TeX (reftype)

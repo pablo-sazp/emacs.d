@@ -3,6 +3,7 @@
 
 (setq mc/cmds-to-run-for-all
       '(
+	LaTeX-babel-insert-hyphen
 	LaTeX-insert-left-brace
 	comment-dwim
 	cua-copy-region
@@ -10,6 +11,7 @@
 	cua-exchange-point-and-mark
 	cua-paste
 	end-of-buffer
+	end-of-visual-line
 	ess-goto-end-of-function-or-para
 	ess-indent-or-complete
 	ess-roxy-goto-end-of-roxy-comment
@@ -19,6 +21,7 @@
 	ignore-preserving-kill-region
 	indent-for-tab-command
 	insert-char
+	jinx-correct
 	kill-region
 	org-beginning-of-line
 	org-end-of-line
